@@ -22,7 +22,7 @@ on:
 jobs:
   # Creates a new semver to be used in the following workflow steps
   version:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read # app token does the pushes and tags
     steps:

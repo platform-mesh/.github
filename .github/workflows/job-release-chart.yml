@@ -40,7 +40,7 @@ on:
 
 jobs:
   release:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: write # ncipollo/release-action creates the GitHub release
       packages: write # bsord/helm-push pushes the OCI chart to ghcr.io
