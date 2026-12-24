@@ -147,6 +147,29 @@ rulesets:
               ref: refs/heads/main
     bypass_actors: []
 
+  - name: signed-commits
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        exclude: []
+        include:
+          - ~DEFAULT_BRANCH
+          - refs/heads/release-*
+      repository_name:
+        exclude: []
+        include:
+          - ~ALL
+    rules:
+      - type: workflows
+        parameters:
+          do_not_enforce_on_create: true
+          workflows:
+            - path: .github/workflows/signed-commits.yml
+              repository_id: 943420689 # platform-mesh/.github
+              ref: refs/heads/main
+    bypass_actors: []
+
   - name: merge queue branches
     target: branch
     enforcement: active

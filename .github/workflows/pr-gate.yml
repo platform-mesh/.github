@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       SHA: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
       SELF_WORKFLOW: ${{ github.workflow }}
