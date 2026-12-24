@@ -25,7 +25,7 @@ on:
 
 jobs:
   unittest:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
       packages: read # pull the helm-unittest container from ghcr.io
@@ -41,7 +41,7 @@ jobs:
       - name: Unit Testing Chart
         run: helm unittest ${{ inputs.chartsFolder }}/${{ inputs.chartName }}
   lint:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
       packages: read # chart-testing pulls dependency charts from ghcr.io
